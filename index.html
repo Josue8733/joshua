@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern student portal dashboard demo.">
+  <title>Campusly — Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Campusly home">
+        <span class="brand-mark">C</span><span>campusly</span>
+      </a>
+      <div class="side-label">MENU</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-page="schedule"><span class="nav-icon">▤</span>Class schedule</button>
+        <button class="nav-item" data-page="grades"><span class="nav-icon">◫</span>Grades</button>
+        <button class="nav-item" data-page="announcements"><span class="nav-icon">◉</span>Announcements<span class="nav-count">3</span></button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◎</span>My profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Reach out to your campus support team.</p>
+          <a href="mailto:studenthelp@example.com">Get support <span>↗</span></a>
+        </div>
+        <div class="side-user">
+          <div class="avatar avatar-small">JD</div>
+          <div><strong>Jordan Davis</strong><small>Student account</small></div>
+          <span class="more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Student Portal <span>/</span> <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
+          <button class="icon-button notification-button" data-page="announcements" aria-label="View announcements">♧<i></i></button>
+          <div class="top-user"><div class="avatar avatar-small">JD</div><span>Jordan Davis</span><span class="chevron">⌄</span></div>
+        </div>
+      </header>
+
+      <section class="page active-page" id="dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="todayLabel">MONDAY, DECEMBER 7, 2026</p><h1>Good afternoon, Jordan <span class="wave">✦</span></h1><p class="subheading">Here’s what’s happening with your studies today.</p></div>
+          <button class="primary-button" data-page="schedule">View my schedule <span>→</span></button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Current GPA</span><span class="stat-icon purple">✧</span></div><div class="stat-value">3.72<span class="stat-unit">/ 4.00</span></div><div class="stat-foot positive">↗ 0.18 <span>from last term</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Enrolled courses</span><span class="stat-icon blue">▤</span></div><div class="stat-value">6</div><div class="stat-foot muted">For 1st semester, 2026</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Attendance</span><span class="stat-icon green">✓</span></div><div class="stat-value">96<span class="stat-unit">%</span></div><div class="progress-track"><span style="width:96%"></span></div><div class="stat-foot muted">You’re doing great!</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon orange">◷</span></div><div class="stat-value">4</div><div class="stat-foot warning">2 due this week</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel schedule-panel">
+            <div class="panel-heading"><div><h2>Today’s classes</h2><p>Your schedule for today</p></div><button class="text-button" data-page="schedule">Full schedule →</button></div>
+            <div class="class-list">
+              <div class="class-row"><div class="class-time"><strong>08:00</strong><small>09:30 AM</small></div><div class="class-color violet"></div><div class="class-info"><strong>Human-Computer Interaction</strong><small>CS 204 · Room 302</small></div><span class="class-status done">Completed</span></div>
+              <div class="class-row"><div class="class-time"><strong>10:00</strong><small>11:30 AM</small></div><div class="class-color cyan"></div><div class="class-info"><strong>Web Development</strong><small>IT 205 · Computer Lab 2</small></div><span class="class-status next">Next up</span></div>
+              <div class="class-row"><div class="class-time"><strong>01:00</strong><small>02:30 PM</small></div><div class="class-color orange"></div><div class="class-info"><strong>Database Management</strong><small>IT 203 · Room 405</small></div><span class="class-status">Upcoming</span></div>
+            </div>
+          </section>
+
+          <section class="panel announcement-panel">
+            <div class="panel-heading"><div><h2>Latest announcements</h2><p>Updates from your campus</p></div><button class="text-button" data-page="announcements">See all →</button></div>
+            <div class="announcement-item"><div class="announcement-dot purple-dot"></div><div><span class="tag tag-purple">Academic</span><h3>Final examination schedule</h3><p>Check the updated exam timetable for this semester.</p><small>Dec 5, 2026 · Registrar’s Office</small></div></div>
+            <div class="announcement-item"><div class="announcement-dot blue-dot"></div><div><span class="tag tag-blue">Campus life</span><h3>Student week activities</h3><p>Join us for a week of activities and student showcases.</p><small>Dec 3, 2026 · Student Affairs</small></div></div>
+            <div class="announcement-item"><div class="announcement-dot orange-dot"></div><div><span class="tag tag-orange">Reminder</span><h3>Library hours this week</h3><p>The library will have extended hours during finals.</p><small>Dec 1, 2026 · Campus Library</small></div></div>
+          </section>
+        </div>
+        <section class="panel courses-panel">
+          <div class="panel-heading"><div><h2>My courses</h2><p>A quick look at your current subjects</p></div><button class="text-button" data-page="grades">View grades →</button></div>
+          <div class="course-grid">
+            <article class="course-card"><div class="course-head"><span class="course-symbol violet-bg">⌘</span><span class="course-code">CS 204</span></div><h3>Human-Computer Interaction</h3><p>Prof. Amelia Santos</p><div class="course-bottom"><span>Current grade</span><strong> A− </strong></div></article>
+            <article class="course-card"><div class="course-head"><span class="course-symbol cyan-bg">⌘</span><span class="course-code">IT 205</span></div><h3>Web Development</h3><p>Prof. Marco Reyes</p><div class="course-bottom"><span>Current grade</span><strong> A </strong></div></article>
+            <article class="course-card"><div class="course-head"><span class="course-symbol orange-bg">▧</span><span class="course-code">IT 203</span></div><h3>Database Management</h3><p>Prof. Nina Cruz</p><div class="course-bottom"><span>Current grade</span><strong> B+ </strong></div></article>
+            <article class="course-card"><div class="course-head"><span class="course-symbol green-bg">⌗</span><span class="course-code">GE 101</span></div><h3>Purposive Communication</h3><p>Prof. Daniel Lim</p><div class="course-bottom"><span>Current grade</span><strong> A− </strong></div></article>
+          </div>
+        </section>
+        <footer>© 2026 Campusly Student Portal <span>Built for learning. Made for students.</span></footer>
+      </section>
+
+      <section class="page" id="schedule">
+        <div class="page-heading"><div><p class="eyebrow">YOUR WEEK AT A GLANCE</p><h1>Class schedule</h1><p class="subheading">Keep track of where you need to be and when.</p></div><span class="term-pill">1st Semester · 2026–2027</span></div>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Weekly timetable</h2><p>Monday – Friday</p></div><span class="small-note">Sample schedule</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Room</th><th>Instructor</th></tr></thead><tbody>
+            <tr><td><span class="day-pill">MON</span></td><td>8:00 – 9:30 AM</td><td><strong>Human-Computer Interaction</strong><small>CS 204</small></td><td>Room 302</td><td>Amelia Santos</td></tr>
+            <tr><td><span class="day-pill">MON</span></td><td>10:00 – 11:30 AM</td><td><strong>Web Development</strong><small>IT 205</small></td><td>Computer Lab 2</td><td>Marco Reyes</td></tr>
+            <tr><td><span class="day-pill">MON</span></td><td>1:00 – 2:30 PM</td><td><strong>Database Management</strong><small>IT 203</small></td><td>Room 405</td><td>Nina Cruz</td></tr>
+            <tr><td><span class="day-pill">TUE</span></td><td>9:00 – 10:30 AM</td><td><strong>Purposive Communication</strong><small>GE 101</small></td><td>Room 210</td><td>Daniel Lim</td></tr>
+            <tr><td><span class="day-pill">WED</span></td><td>8:00 – 9:30 AM</td><td><strong>Human-Computer Interaction</strong><small>CS 204</small></td><td>Room 302</td><td>Amelia Santos</td></tr>
+            <tr><td><span class="day-pill">THU</span></td><td>10:00 – 11:30 AM</td><td><strong>Web Development</strong><small>IT 205</small></td><td>Computer Lab 2</td><td>Marco Reyes</td></tr>
+            <tr><td><span class="day-pill">FRI</span></td><td>1:00 – 2:30 PM</td><td><strong>Database Management</strong><small>IT 203</small></td><td>Room 405</td><td>Nina Cruz</td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+
+      <section class="page" id="grades">
+        <div class="page-heading"><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h1>My grades</h1><p class="subheading">Track your progress throughout the semester.</p></div><span class="term-pill">1st Semester · 2026–2027</span></div>
+        <div class="grade-summary"><div class="panel grade-gpa"><span class="summary-label">CURRENT GPA</span><strong>3.72 <small>/ 4.00</small></strong><p>Excellent work — keep it up!</p></div><div class="panel grade-gpa"><span class="summary-label">UNITS ENROLLED</span><strong>18 <small>units</small></strong><p>Across 6 active courses</p></div></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Grade overview</h2><p>Illustrative grades for this demo portal</p></div><span class="grade-key">● Final grade</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Course</th><th>Units</th><th>Prelim</th><th>Midterm</th><th>Final</th><th>Remarks</th></tr></thead><tbody>
+            <tr><td><strong>Human-Computer Interaction</strong><small>CS 204</small></td><td>3</td><td>1.50</td><td>1.50</td><td>1.25</td><td><span class="result good">Passed</span></td></tr>
+            <tr><td><strong>Web Development</strong><small>IT 205</small></td><td>3</td><td>1.25</td><td>1.25</td><td>1.25</td><td><span class="result good">Passed</span></td></tr>
+            <tr><td><strong>Database Management</strong><small>IT 203</small></td><td>3</td><td>1.75</td><td>1.50</td><td>1.50</td><td><span class="result good">Passed</span></td></tr>
+            <tr><td><strong>Purposive Communication</strong><small>GE 101</small></td><td>3</td><td>1.50</td><td>1.50</td><td>1.50</td><td><span class="result good">Passed</span></td></tr>
+            <tr><td><strong>Mathematics in the Modern World</strong><small>GE 105</small></td><td>3</td><td>1.75</td><td>1.75</td><td>1.50</td><td><span class="result good">Passed</span></td></tr>
+            <tr><td><strong>Physical Education 3</strong><small>PE 103</small></td><td>3</td><td>1.25</td><td>1.25</td><td>1.25</td><td><span class="result good">Passed</span></td></tr>
+          </tbody></table></div>
+        </section>
+        <p class="disclaimer">Note: All grades and student information shown are fictional sample data for demonstration purposes.</p>
+      </section>
+
+      <section class="page" id="announcements">
+        <div class="page-heading"><div><p class="eyebrow">CAMPUS UPDATES</p><h1>Announcements</h1><p class="subheading">The latest news, reminders, and events from your campus.</p></div></div>
+        <div class="announcement-feed">
+          <article class="panel feed-card"><div class="feed-meta"><span class="tag tag-purple">Academic</span><span>December 5, 2026</span></div><h2>Final examination schedule</h2><p>The final examination timetable for the semester is now available. Please review your assigned dates, times, and rooms, and contact the Registrar’s Office if you notice any conflict.</p><small>Posted by Registrar’s Office</small></article>
+          <article class="panel feed-card"><div class="feed-meta"><span class="tag tag-blue">Campus life</span><span>December 3, 2026</span></div><h2>Student week activities</h2><p>Celebrate campus spirit during Student Week! Join student showcases, organization booths, friendly competitions, and performances throughout the week.</p><small>Posted by Student Affairs</small></article>
+          <article class="panel feed-card"><div class="feed-meta"><span class="tag tag-orange">Reminder</span><span>December 1, 2026</span></div><h2>Library hours this week</h2><p>The campus library will offer extended study hours during the final examination period. Please bring your student ID when entering the library.</p><small>Posted by Campus Library</small></article>
+          <article class="panel feed-card"><div class="feed-meta"><span class="tag tag-green">Registration</span><span>November 28, 2026</span></div><h2>Check your enrollment information</h2><p>Students are encouraged to review their enrollment details and verify that all registered subjects appear correctly in the portal.</p><small>Posted by Registrar’s Office</small></article>
+        </div>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h1>Student profile</h1><p class="subheading">View and update your personal information.</p></div></div>
+        <section class="panel profile-card">
+          <div class="profile-banner"></div><div class="profile-main"><div class="avatar avatar-large">JD</div><div class="profile-title"><h2 id="profileName">Jordan Davis</h2><p>BS Information Technology · 2nd Year</p><span class="status-active">● Active student</span></div><button class="outline-button" id="editProfile">Edit profile</button></div>
+          <form id="profileForm" class="profile-form">
+            <div class="form-heading"><h3>Personal information</h3><p>Demo changes are saved only in this browser.</p></div>
+            <div class="form-grid"><label>Full name<input id="nameInput" value="Jordan Davis" required></label><label>Student ID<input value="2026-IT-0148" disabled></label><label>Email address<input id="emailInput" type="email" value="jordan.davis@example.com" required></label><label>Program<input value="BS Information Technology" disabled></label><label>Year level<input value="2nd Year" disabled></label><label>Contact number<input id="phoneInput" value="+63 912 345 6789"></label></div>
+            <div class="form-actions"><span id="saveMessage" aria-live="polite"></span><button class="primary-button" type="submit">Save changes <span>→</span></button></div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
